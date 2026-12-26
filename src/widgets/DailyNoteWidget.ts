@@ -67,7 +67,7 @@ export class DailyNoteWidget extends BaseWidget {
     }
 
     private async openOrCreateTaskNote(): Promise<void> {
-        const dateStr = currentMoment().format("YYYY-MM-DD");
+        const dateStr = currentMoment().format("YYYY/MMMM/[Day] DD");
         const files = this.app.vault.getMarkdownFiles();
         let targetFile = files.find((f) => f.basename === dateStr || f.basename.includes(dateStr));
 
